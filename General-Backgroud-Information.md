@@ -1,6 +1,9 @@
 # Count files, annotation files & reference files
 ## Count files
-Count files are those files that contain your gene expression tables. You don't have to load your gene expression from a file, you can also load them from existing R-environments. But if you do load them from files, then you have to set the folder where those files are in the `init_wd()` function using the parameter `dir_count_data`. The data tables must have **samples as columns** and **genes as rows**. There also needs to be an additional column that contains the **gene symbols**.
+Count files are those files that contain your gene expression tables. You don't have to load your gene expression from a file, you can also load them from existing R-environments. But if you do load them from files, then you have to set the folder where those files are in the `init_wd()` function using the parameter `dir_count_data`. The data tables must have **samples as columns** and **genes as rows**. When loading from file, there also needs to be an additional column that contains the **gene symbols**. When you are using existing R data frames instead, then the rownames must be gene symbols and there should not exist any other column other than the samples (e.g., no column that contains gene symbols or IDs).
+
+## Annotation files
+The annotation files are those that contain your meta data tables. Just like with the expression data, you don't have to load it from files, your can also use existing R objects (data frames). However, if you do load the annotation data from file, **samples must be rows** and **columns must be meta data categories** (e.g., age, sex, etc.). There mus be one column that contains **unique sample IDs**. 
 
 
 
