@@ -1,3 +1,8 @@
+# Count files, annotation files & reference files
+* count files are those files that contain your gene expression tables. You don't have to load your gene expression from a file, you can also load them from existing R-environments. But if you do load them from files, then you have to set the folder where those files are in the `init_wd()` function using the parameter `dir_count_data`. The data tables must have **samples as columns** and **genes as rows**. There also needs to be an additional column that contains the gene symbols.
+
+
+
 # Network Integration
 The previously constructed networks are now being integrated. Here, the function `build_integrated_network()` offers the parameter `mode`, which defines the integration method.
 - Union-based integration - `mode = 'u'`:
