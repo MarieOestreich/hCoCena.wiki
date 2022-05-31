@@ -43,7 +43,7 @@ Two functions are available to compare two different co-expression networks. `ne
 The constructed figure looks like this:
 
 
-<img src="https://github.com/MarieOestreich/hCoCena/blob/revision-round-1/wiki%20images/network_comparison_1.jpg" width="982" height="699">
+<img src="https://github.com/MarieOestreich/hCoCena/blob/revision-round-1/wiki%20images/network_comparison_1.jpg">
 
 ### Option 2
 The second function, `network_comparison_2()`, accepts two `igraph`-objects of the networks and as a third parameter a vector of gene names. It then retrieves the dree of each gene in both of the networks and calculates the Jaccard-Index of the gene's neighbourhoods in the networks. The function then generates a plot with log2(degree) of the networks on the x- and y-axis. Genes are represented as dots, size and colour of the dot indicate the neighbourhoods' Jaccard-Index. The diagonal line represents degree equality, thus if a gene lies above or below that line, it has a higher degree in one of the networks. The generated plot looks like this:
