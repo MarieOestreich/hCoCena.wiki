@@ -38,9 +38,15 @@ Finally, the clustering algorithm can be changed using `update_clustering_algori
 These functions allow you to export (`export_clusters()`) the current clustering model or import (`import_clusters()`) a model from a previous analysis. This makes it easy to share the model but also to use a model from another dataset and study its behaviour in the context of different data.
 
 ## Network comparisons
+### Option 1
 Two functions are available to compare two different co-expression networks. `network_comparison_1()` accepts the exported 'gtc'-files (created by `export_clusters()`) of two networks and compares their clusters. These 'gtc'-files can also be created manually if you have gene clusters from an analysis other than hCoCena: They simply need to be tab-separated text-files, each with 2 columns, the first containing gene symbols, the second containing for each gene symbol the cluster it belongs to (that can be colours as in hCoCena, but custom naming schemes are possible). The function then calculates the Jaccard-Index between all pairs of clusters of the 2 networks and visualizes the result. The Jaccard-Index is calculated as follows: (intersection of genes in clusters _A_ and _B_)/(union of genes in clusters _A_ and _B_).
 The constructed figure looks like this:
-![network_comparison_1](https://drive.google.com/file/d/1VWTS50WMupigp07eWwkGIw7yNAJ4aXzB/view?usp=sharing)
+<img src="https://github.com/MarieOestreich/hCoCena/blob/revision-round-1/wiki%20images/network_comparison_1.jpg" width="982" height="699">
+
+### Option 2
+The second function, `network_comparison_2()`, accepts two `igraph`-objects of the networks and as a third parameter a vector of gene names. It then retrieves the dree of each gene in both of the networks and calculates the Jaccard-Index of the gene's neighbourhoods in the networks. The function then generates a plot with log2(degree) of the networks on the x- and y-axis. Genes are represented as dots, size and colour of the dot indicate the neighbourhoods' Jaccard-Index. The diagonal line represents degree equality, thus if a gene lies above or below that line, it has a higher degree in one of the networks. The generated plot looks like this:
+<img src="https://github.com/MarieOestreich/hCoCena/blob/revision-round-1/wiki%20images/network_comparison_2.jpg" width="700" height="435">
+
 
 ## Regrouping Samples
 The variable-of-interest is usually chosen under the assumption that it is the driving force of the signatures found in the data. For example, if a study has been designed such that one sample group is facing a stimulus whereas the other is not, the stimulus would be the expected driving force in the gene expression changes. However, especially in cases that are more multi-dimensional or when the knowledge base for the studied condition is not as evolved yet, there may be underlying factors that dominate the observed signature and which are unknown. In such scenarios, the samples can be regrouped in a data-driven way and assigned labels for which no prior knowledge exists. The regrouping can be performed using `cut_hclust()` on different resolutions of the underlying data: i) either based on the expression of all present genes, ii) based on the genes present in the co-expression network or iii) based on the samples’ mean expression patterns across modules.
