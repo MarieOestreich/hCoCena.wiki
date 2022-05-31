@@ -41,10 +41,14 @@ These functions allow you to export (`export_clusters()`) the current clustering
 ### Option 1
 Two functions are available to compare two different co-expression networks. `network_comparison_1()` accepts the exported 'gtc'-files (created by `export_clusters()`) of two networks and compares their clusters. These 'gtc'-files can also be created manually if you have gene clusters from an analysis other than hCoCena: They simply need to be tab-separated text-files, each with 2 columns, the first containing gene symbols, the second containing for each gene symbol the cluster it belongs to (that can be colours as in hCoCena, but custom naming schemes are possible). The function then calculates the Jaccard-Index between all pairs of clusters of the 2 networks and visualizes the result. The Jaccard-Index is calculated as follows: (intersection of genes in clusters _A_ and _B_)/(union of genes in clusters _A_ and _B_).
 The constructed figure looks like this:
+
+
 <img src="https://github.com/MarieOestreich/hCoCena/blob/revision-round-1/wiki%20images/network_comparison_1.jpg" width="982" height="699">
 
 ### Option 2
 The second function, `network_comparison_2()`, accepts two `igraph`-objects of the networks and as a third parameter a vector of gene names. It then retrieves the dree of each gene in both of the networks and calculates the Jaccard-Index of the gene's neighbourhoods in the networks. The function then generates a plot with log2(degree) of the networks on the x- and y-axis. Genes are represented as dots, size and colour of the dot indicate the neighbourhoods' Jaccard-Index. The diagonal line represents degree equality, thus if a gene lies above or below that line, it has a higher degree in one of the networks. The generated plot looks like this:
+
+
 <img src="https://github.com/MarieOestreich/hCoCena/blob/revision-round-1/wiki%20images/network_comparison_2.jpg" width="700" height="435">
 
 
